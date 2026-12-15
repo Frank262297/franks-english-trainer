@@ -49,6 +49,55 @@ let lesson=0,book,data,list,miss=[],busy=false
 const tones=['#493288','#832957','#175976','#51518b','#096968','#844534']
 const levels=[["Los geht’s","A1.1",[0,1,2,3],"#beff74","#23443e","To be, a und an, Simple Present und Besitzwörter"],["Grundlagen","A1.2",[4,5,6,7],"#80dfff","#1b4264","Fragen, Present Progressive, Mengen und Steigerung"],["Auf dem Weg","A2.1",[8,9,10,11],"#ffe47a","#4d3e2e","Simple Past, Past Progressive, Present Perfect und Zukunft"],["Fortgeschritten","A2.2",[12,13,14,15],"#ffb579","#522f32","For und since, Zeitenvergleich, Past Perfect und Relativsätze"],["Herausforderung","B1",[16,17,18,19],"#ff99ad","#482636","If-Sätze Typ 1 und 2, Passiv und indirekte Rede"],["Oberstufe","B1+ / B2",[20,21,22,23],"#c7abff","#392b56","If-Sätze Typ 3, Gerund und Infinitiv, Argumentieren und Leseverstehen"]]
 const tags=["sein am is are","artikel schule","präsens verben gegenwart","besitz possessivbegleiter familie","fragen verneinung simple present","present continuous verlaufsform","mengen countable uncountable","steigerung adjektive superlativ komparativ","vergangenheit past simple unregelmäßige verben","past continuous vergangenheit verlaufsform","perfekt past participle","future will future zukunft going to","present perfect continuous for since seit","zeiten mix vergangenheit past simple","plusquamperfekt vorvergangenheit","relativsätze relativpronomen","conditional 1 bedingung if sätze","conditional 2 bedingung if sätze","passiv aktiv active","indirekte rede backshift","conditional 3 bedingung if sätze","gerundium infinitiv ing form","argumentation konnektoren schreiben debate","lesen leseverstehen textanalyse gesellschaft umwelt"]
+
+const expansionTopics=[["Mixed conditionals","If I had accepted the job, I ___ in London now.|would be;If she were more organised, she ___ the deadline yesterday.|would have met;If we had saved more, we ___ a house now.|could afford;If he spoke French, he ___ the interview last week.|could have passed;If I had slept well, I ___ so tired now.|would not be;If they had left earlier, they ___ here now.|would be;If I knew her number, I ___ her yesterday.|could have called;If he had studied medicine, he ___ a doctor now.|would be;If she were less shy, she ___ at the meeting yesterday.|would have spoken;If we had booked tickets, we ___ at the concert now.|would be"],["Inversion","Never ___ I seen such a convincing argument.|have;Rarely ___ she complain about her work. (present)|does;Not until midnight ___ they arrive. (past)|did;Only then ___ I understand the problem. (past)|did;Hardly ___ we arrived when it started raining.|had;Under no circumstances ___ you reveal the password. (must)|must;Little ___ he know what would happen. (past)|did;No sooner ___ she left than the phone rang.|had;Seldom ___ we encounter such kindness. (present)|do;Not only ___ he apologise, but he also offered help. (past)|did"],["Word formation","Her ___ to help impressed us. (WILLING)|willingness;The results were completely ___. (EXPECT)|unexpected;We need a more ___ approach. (SUSTAIN)|sustainable;His argument lacks ___. (CLEAR)|clarity;The decision was highly ___. (CONTROVERSY)|controversial;The ___ of the evidence is disputed. (RELIABLE)|reliability;She spoke with great ___. (CONFIDENT)|confidence;The project was ___ successful. (REMARK)|remarkably;The rules are open to ___. (INTERPRET)|interpretation;There is growing ___ of the risks. (AWARE)|awareness"],["Academic vocabulary","The evidence does not ___ the claim. (support / perform)|support;The author ___ a distinction between fact and opinion. (draws / takes)|draws;We should ___ the long-term consequences. (consider / consist)|consider;The findings are ___ with earlier research. (consistent / constant)|consistent;The study ___ light on the problem. (sheds / drops)|sheds;The policy aims to ___ inequality. (reduce / decline)|reduce;This raises a ___ question. (fundamental / fund)|fundamental;The data are not ___ to draw a conclusion. (sufficient / efficient)|sufficient;The argument rests on a false ___. (assumption / consumption)|assumption;The report ___ the need for reform. (highlights / enlightens)|highlights"],["Sentence transformations","Although it was raining, we went out. → Despite ___, we went out. (the...)|the rain;They started working here in 2020. → They ___ here since 2020. (work)|have worked;People believe he is innocent. → He ___ innocent.|is believed to be;I regret telling her. → I wish I ___ her.|had not told;It is possible that she forgot. → She ___ forgotten. (may)|may have;You should leave now. → You ___ leave now. (better)|had better;The last time I saw him was May. → I ___ him since May.|have not seen;They made him apologise. → He ___ apologise.|was made to;It was unnecessary to pay. → We ___ paid. (need)|need not have;I prefer walking to driving. → I would rather ___ than drive.|walk"],["Modal perfects","She knew the secret. Someone ___ told her. (must)|must have;You missed the bus. You ___ left earlier. (should)|should have;He was abroad, so he ___ seen us. (cannot)|cannot have;Perhaps they forgot. They ___ forgotten. (might)|might have;We paid, but entry was free. We ___ paid. (need not)|need not have;It was a mistake to shout. I ___ shouted. (should not)|should not have;Maybe she took the wrong train. She ___ taken it. (may)|may have;The door was locked. He ___ entered through it. (cannot)|cannot have;I had the opportunity but refused. I ___ helped. (could)|could have;The lights are off and nobody answers. They ___ gone out. (must)|must have"]];
+const originalBooks=books.slice();
+const roundLabels=['Originaltraining','Vertiefung','Anwendung','Wiederholung','Transfer'];
+// Each original topic receives four additional ten-item rounds using its existing grammar targets in new contexts.
+const contexts=['At school','On a trip','At home','In everyday life'];
+const replacements=[
+[['goalkeeper','team captain'],['ball','pitch'],['boots','trainers'],['coach','teacher']],
+[['eraser','envelope'],['pencil','notebook'],['orange bag','empty box'],['ruler','map']],
+[['cat','rabbit'],['dog','horse'],['puppy','kitten'],['birds','planes']],
+[['room','desk'],['key','phone'],['bike','coat'],['garden','balcony']],
+[['jazz','rock'],['drums','guitar'],['songs','stories'],['pop','folk music']],
+[['jumping','dancing'],['watching','listening'],['helmet','jacket'],['laughing','talking']],
+[['apples','pears'],['rice','pasta'],['bottles','cups'],['bread','flour']],
+[['path','road'],['peak','mountain'],['lake','pond'],['tent','bag']],
+[['film','documentary'],['tickets','books'],['popcorn','sandwiches'],['comedy','thriller']],
+[['cooking','studying'],['sleeping','reading'],['talking','working'],['tea','coffee']],
+[['London','Paris'],['passport','wallet'],['taxi','bus'],['postcard','letter']],
+[['rocket','plane'],['space','science'],['lab','museum'],['train','practise']],
+[['singing','working'],['rehearsing','studying'],['touring','travelling'],['songs','stories']],
+[['bag','phone'],['case','camera'],['Friday','Tuesday'],['2019','2021']],
+[['train','bus'],['film','show'],['party','meeting'],['home','school']],
+[['hotel','hostel'],['book','novel'],['woman','teacher'],['man','student']],
+[['rain','snow'],['school','college'],['park','garden'],['bus','train']],
+[['money','time'],['car','bike'],['house','flat'],['job','course']],
+[['clothes','curtains'],['shoes','bags'],['label','note'],['orders','letters']],
+[['tired','hungry'],['busy','ready'],['art','music'],['Ben','Alex']],
+[['taxi','bus'],['ticket','pass'],['train','bus'],['called','phoned']],
+[['blogs','articles'],['group','club'],['app','file'],['link','photo']],
+[['uniforms','school trips'],['jackets','books'],['jeans','trainers'],['schools','clubs']]
+];
+const roundNames=['Extra A','Extra B','Extra C','Extra D'];
+for(let j=0;j<23;j++){
+ const base=originalBooks[j];
+ for(let k=0;k<4;k++){
+ const pairs=replacements[j]||[];
+ const change=t=>{let out=t;for(let p=0;p<pairs.length;p++){if((p+k)%4===0||k===3){let [a,b]=pairs[p];out=out.replace(new RegExp('\\b'+a+'\\b','gi'),m=>m[0]===m[0].toUpperCase()?b[0].toUpperCase()+b.slice(1):b)}}return out};
+ const rows=base[8].map(([pre,post,a,opt,h],idx)=>[change(pre),change(post),a,opt.slice(),h]);
+ const id=books.length;books.push([...base.slice(0,8),rows]);books[id][1]=base[1]+' · '+roundNames[k];books[id][2]=contexts[k];levels.find(l=>l[2].includes(j))[2].push(id);tags.push(tags[j]);
+ }
+}
+const advancedIds=[];
+for(const [name,raw] of expansionTopics){
+ const rows=raw.split(';').map(x=>{const [q,a]=x.split('|'),[pre,post]=q.split('___');return [pre,post,a,[],'Musterlösung: '+a]});
+ advancedIds.push(books.length);books.push(['🎓',name,'Advanced English',name,'Oberstufentraining','Ergänze die passende englische Form. Beachte die Hinweise in Klammern.','Achte auf Satzbau, Bedeutung und Zeitbezug.','Formuliere zwei eigene Beispiele.',rows]);tags.push('oberstufe c1 b2 '+name);
+}
+levels.push(['Oberstufe Plus','B2 / C1',advancedIds,'#f9d27c','#493b26','Mixed conditionals, inversion, word formation, academic vocabulary, transformations und modal perfects']);
+tones.push('#725528');
+
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
 function lessonCards(ids){
  return '<div class=results>'+ids.map(j=>{
@@ -87,10 +136,10 @@ panel(`<div class=tag>${book[0]} ${book[2]} · 10 Aufgaben</div><h1>${book[1]}</
 function story(){panel(`<div class=tag>${book[2]} · ${book[1]}</div><h2>Hello${who?', '+who:''}!</h2><canvas width=480 height=160></canvas><div class=note><b lang=en>${book[3]}</b><br>${book[4]}</div><p>${book[5]}</p>${reading()?'<div class=note lang=en>'+readingText+'</div>':''}<div class=note>${book[6]}</div><p><b>Sprich laut:</b> ${book[7]}</p><button onclick="phase=1;quiz()">Training starten →</button><button class=soft onclick="home()">Themen</button>`)}
 function quiz(){
 busy=false
-let j=list[i],[pre,post,a,opt]=data[j],fix=!reading()&&j>=8,mc=reading()||j<3
+let j=list[i],[pre,post,a,opt]=data[j],fix=!reading()&&j>=8&&opt.length>0,mc=reading()||(j<3&&opt.length>0)
 let choices=[...opt,a]
 for(let k=choices.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[choices[k],choices[r]]=[choices[r],choices[k]]}
-panel(`<div class=row><b>${book[0]} ${book[1]}</b><button class="soft stop" onclick="leave()">Abbrechen</button></div><small id=points>${counter()}</small><progress aria-label="Geprüfte Antworten" max=${list.length} value=${i}></progress><div class=tag>${retry?'Wiederholung · ':''}${reading()?'Leseverstehen':mc?'Auswahl':fix?'Fehlersuche':'Lückentext'}</div><p>${mc?'Wähle die richtige Antwort.':fix?'Ersetze nur das markierte Wort.':'Ergänze die Lücke. Verwende ausgeschriebene Formen.'}</p> ${reading()?'<details class=hint><summary>Bericht nachlesen</summary><div class=note lang=en>'+readingText+'</div></details>':''}<h2 lang=en>${pre}${fix?'<b class=bad>'+opt[0]+'</b>':reading()?'':'___'}${post}</h2><div id=area>${mc?'<div class=choices>'+choices.map(v=>'<button class=soft onclick="check(this.textContent)">'+v+'</button>').join('')+'</div>':`<form onsubmit="event.preventDefault();check(this.elements.verb.value)"><input id=verb name=verb lang=en aria-label="Antwort" autocapitalize=off autocomplete=off autocorrect=off spellcheck=false maxlength=30 required placeholder="Deine Antwort"><div id=tip role=status></div><button>Prüfen →</button></form>`}</div><details class=hint><summary>Hilfe anzeigen</summary><p>${book[5]}</p>${book[6]}</details>`)}
+panel(`<div class=row><b>${book[0]} ${book[1]}</b><button class="soft stop" onclick="leave()">Abbrechen</button></div><small id=points>${counter()}</small><progress aria-label="Geprüfte Antworten" max=${list.length} value=${i}></progress><div class=tag>${retry?'Wiederholung · ':''}${reading()?'Leseverstehen':mc?'Auswahl':fix?'Fehlersuche':'Lückentext'}</div><p>${mc?'Wähle die richtige Antwort.':fix?'Ersetze nur das markierte Wort.':'Ergänze die Lücke. Verwende ausgeschriebene Formen.'}</p> ${reading()?'<details class=hint><summary>Bericht nachlesen</summary><div class=note lang=en>'+readingText+'</div></details>':''}<h2 lang=en>${pre}${fix?'<b class=bad>'+opt[0]+'</b>':reading()?'':'___'}${post}</h2><div id=area>${mc?'<div class=choices>'+choices.map(v=>'<button class=soft onclick="check(this.textContent)">'+v+'</button>').join('')+'</div>':`<form onsubmit="event.preventDefault();check(this.elements.verb.value)"><input id=verb name=verb lang=en aria-label="Antwort" autocapitalize=off autocomplete=off autocorrect=off spellcheck=false maxlength=120 required placeholder="Deine Antwort"><div id=tip role=status></div><button>Prüfen →</button></form>`}</div><details class=hint><summary>Hilfe anzeigen</summary><p>${book[5]}</p>${book[6]}</details>`)}
 function insertLetter(c){let v=document.getElementById('verb');v.setRangeText(c,v.selectionStart,v.selectionEnd,'end');v.focus()}
 function check(v){
 if(busy)return
@@ -125,12 +174,12 @@ function end(){
 function again(){list=miss.slice();miss=[];i=0;retry=true;phase=1;quiz()}
 function scene(c){
 let g=c.getContext('2d'),t=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Date.now()/850
-let grad=g.createLinearGradient(0,0,480,160);grad.addColorStop(0,tones[lesson%6]);grad.addColorStop(1,'#111531');g.fillStyle=grad;g.fillRect(0,0,480,160)
+let grad=g.createLinearGradient(0,0,480,160);grad.addColorStop(0,tones[lesson%tones.length]);grad.addColorStop(1,'#111531');g.fillStyle=grad;g.fillRect(0,0,480,160)
 g.textAlign='center';g.textBaseline='middle'
 let extras=["","📓📝🍎","🐾🦴🐕","🛋🔑🏡","🎵🎤🎸","🌳🛹🧢","🥕🍎🍞","🏕🌲🌄","🎥🍿🎬","⛈🔦🌂","🗺🧳🌎","🌙🪐⭐","🎧🎤🎵","👜🛫🔑","🔎📜👣","🏨🚲🌆","🌲🔥⛺","💼💡✏","🧵👖👚","🗞🎤📺","🚆🕒🎫","📱💻💬","🎓🗨📚","🚲🚗🏫"]
 for(let j=0;j<20;j++){g.fillStyle='#ffffff38';g.fillRect((j*91+40*t)%480,12+j*23%140,3,3)}
 g.font='34px sans-serif'
-for(let j=0;j<6;j++)g.fillText([...extras[lesson].replaceAll('\uFE0F','')][j%3],(j<3?40:321)+j%3*58,80+40*Math.sin(t*2+j))
+for(let j=0;j<6;j++)g.fillText([...(extras[lesson]||'📚✏️🎓').replaceAll('\uFE0F','')][j%3],(j<3?40:321)+j%3*58,80+40*Math.sin(t*2+j))
 g.save();g.translate(240+20*Math.sin(t),80+7*Math.cos(t*2));g.rotate(.15*Math.sin(t*2));g.font='82px sans-serif';g.fillText(book[0],0,0);g.restore()}
 home()
 
